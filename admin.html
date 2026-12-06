@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administración | Kurikancha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102b46;--navy2:#173c5b;--gold:#bd984e;--bg:#f5f4f0;--white:#fff;--text:#263746;--muted:#7c8993;--line:#e8e9e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Poppins,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;padding:25px 17px;display:flex;flex-direction:column;z-index:10;overflow-y:auto}
+.brand{padding:4px 12px 28px;border-bottom:1px solid #ffffff22}
+.brand strong{display:block;font:700 24px "Playfair Display",serif;letter-spacing:1px}
+.brand small{color:#d9bc7d;letter-spacing:3px;font-size:10px}
+.menu-title{font-size:10px;color:#a9bac7;letter-spacing:2px;padding:24px 12px 10px}
+.nav-btn{width:100%;border:0;background:transparent;color:#dce5eb;text-align:left;padding:12px;border-radius:9px;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:13px;margin-bottom:4px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:#e2c17e}
+.nav-btn span{width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff22;padding-top:15px}
+.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
+.topbar{height:75px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.topbar h2{font:700 21px "Playfair Display",serif;color:var(--navy);margin:0}
+.topbar small{color:var(--muted)}
+.content{padding:28px;max-width:1500px;margin:auto}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.heading h1{font:700 28px "Playfair Display",serif;color:var(--navy);margin:0}
+.heading p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:24px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:0 4px 15px #102b4608}
+.card-label{font-size:12px;color:var(--muted)}
+.card-number{font:700 29px "Playfair Display",serif;color:var(--navy);margin-top:9px}
+.card-icon{float:right;background:#f6f0e3;color:var(--gold);padding:9px;border-radius:9px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:20px;box-shadow:0 4px 15px #102b4608}
+.panel h3{font:700 19px "Playfair Display",serif;color:var(--navy);margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;color:#536575}
+input,select,textarea{border:1px solid #dfe4e7;border-radius:8px;padding:11px 12px;width:100%;font-size:12px;background:#fff;color:var(--text)}
+textarea{min-height:85px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #bd984e44;border-color:var(--gold)}
+.btn{border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-size:12px;font-weight:600}
+.btn-gold{background:var(--gold);color:white}
+.btn-dark{background:var(--navy);color:white}
+.btn-light{background:#edf0f2;color:var(--navy)}
+.btn-danger{background:#fcebea;color:#a42b2b}
+.btn-sm{padding:7px 10px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}
+th{background:#fafafa;color:#71808c;font-weight:600}
+td strong{color:var(--navy)}
+.search{max-width:350px;margin-bottom:15px}
+.status{font-size:12px;margin:12px 0 0}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.check{display:flex;align-items:center;gap:8px;font-size:12px}
+.check input{width:auto}
+.mobile-menu{display:none}
+.badge{padding:5px 8px;border-radius:20px;background:#edf4ed;color:#397347;font-size:10px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.topbar{padding:0 15px;height:65px}
+.content{padding:17px}
+.mobile-menu{display:block}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{padding:14px}.card-number{font-size:24px}
+.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <strong>KURIKANCHA</strong>
+    <small>BIENES & RAÍCES</small>
+  </div>
+  <div class="menu-title">MENÚ PRINCIPAL</div>
+  <button class="nav-btn active" data-page="dashboard"><span>▦</span> Dashboard</button>
+  <button class="nav-btn" data-page="propiedades"><span>⌂</span> Propiedades</button>
+  <button class="nav-btn" data-page="agentes"><span>♙</span> Agentes</button>
+  <button class="nav-btn" data-page="contactos"><span>✉</span> Contactos</button>
+  <button class="nav-btn" data-page="visitas"><span>▣</span> Visitas</button>
+  <button class="nav-btn" data-page="estimaciones"><span>▤</span> Estimaciones</button>
+  <button class="nav-btn" data-page="usuarios"><span>♧</span> Usuarios</button>
+  <button class="nav-btn" data-page="catalogos"><span>⚙</span> Catálogos</button>
+  <div class="sidebar-bottom">
+    <button class="nav-btn" id="cerrarSesion"><span>↪</span> Cerrar sesión</button>
+    <small style="color:#9fb0bd;padding:10px;display:block">Sistema de gestión inmobiliaria</small>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px">
+    <button class="btn btn-light mobile-menu" id="menuMovil">☰</button>
+    <div><h2 id="tituloPagina">Dashboard</h2><small>Panel de administración</small></div>
+  </div>
+  <small id="correoUsuario">Conectando...</small>
+</header>
+
+<div class="content">
+
+<section class="page active" id="page-dashboard">
+  <div class="heading"><div><h1>Resumen general</h1><p>Información de tu negocio inmobiliario.</p></div></div>
+  <div class="cards">
+    <div class="card"><span class="card-icon">⌂</span><div class="card-label">Propiedades</div><div class="card-number" id="totalPropiedades">—</div></div>
+    <div class="card"><span class="card-icon">♙</span><div class="card-label">Agentes</div><div class="card-number" id="totalAgentes">—</div></div>
+    <div class="card"><span class="card-icon">✉</span><div class="card-label">Contactos</div><div class="card-number" id="totalContactos">—</div></div>
+    <div class="card"><span class="card-icon">▣</span><div class="card-label">Visitas</div><div class="card-number" id="totalVisitas">—</div></div>
+  </div>
+  <div class="panel"><h3>Bienvenido al administrador</h3><p style="font-size:13px;color:#71808c">Gestiona las propiedades, agentes, contactos, visitas y estimaciones desde el menú lateral.</p><p class="status" id="estadoConexion"></p></div>
+  <div class="panel"><h3>Propiedades recientes</h3><div class="table-wrap"><table><thead><tr><th>Título</th><th>Ubicación</th><th>Precio</th><th>Destacado</th></tr></thead><tbody id="recientes"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-propiedades">
+  <div class="heading"><div><h1>Propiedades</h1><p>Registro y administración de inmuebles.</p></div></div>
+  <div class="panel">
+    <h3 id="tituloFormPropiedad">Registrar propiedad</h3>
+    <form id="formPropiedad">
+      <input type="hidden" id="p_id">
+      <div class="form-grid">
+        <div class="field full"><label>Título *</label><input id="p_titulo" required></div>
+        <div class="field"><label>Tipo</label><select id="p_tipo"></select></div>
+        <div class="field"><label>Operación</label><select id="p_operacion"></select></div>
+        <div class="field"><label>Precio USD</label><input id="p_precio" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Estado</label><select id="p_estado"></select></div>
+        <div class="field"><label>Área (m²)</label><input id="p_metros" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Habitaciones</label><input id="p_habitaciones" type="number" min="0"></div>
+        <div class="field"><label>Baños</label><input id="p_banos" type="number" min="0"></div>
+        <div class="field"><label>Agente</label><select id="p_agente"></select></div>
+        <div class="field full"><label>Ubicación geográfica</label><input id="p_ubicacion"></div>
+        <div class="field full"><label>Dirección detallada</label><input id="p_direccion"></div>
+        <div class="field full"><label>Descripción</label><textarea id="p_descripcion"></textarea></div>
+        <div class="field full"><label>URLs de fotografías (una por línea)</label><textarea id="p_imagenes" placeholder="https://..."></textarea></div>
+        <label class="check"><input type="checkbox" id="p_destacado"> Propiedad destacada</label>
+      </div>
+      <div class="actions"><button class="btn btn-gold">Guardar propiedad</button><button class="btn btn-light" type="button" id="cancelarPropiedad">Limpiar</button></div>
+      <p class="status" id="msgPropiedad"></p>
+    </form>
+  </div>
+  <div class="panel"><h3>Listado de propiedades</h3><input class="search" id="buscarPropiedad" placeholder="Buscar propiedad..."><div class="table-wrap"><table><thead><tr><th>Propiedad</th><th>Tipo</th><th>Operación</th><th>Precio</th><th>Estado</th><th>Agente</th><th>Acciones</th></tr></thead><tbody id="tablaPropiedades"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-agentes">
+  <div class="heading"><div><h1>Agentes</h1><p>Administración del equipo inmobiliario.</p></div></div>
+  <div class="panel">
+    <h3 id="tituloFormAgente">Registrar agente</h3>
+    <form id="formAgente"><input type="hidden" id="a_id">
+      <div class="form-grid">
+        <div class="field"><label>Nombre *</label><input id="a_nombre" required></div>
+        <div class="field"><label>Teléfono</label><input id="a_telefono"></div>
+        <div class="field"><label>Correo</label><input id="a_correo" type="email"></div>
+        <div class="field"><label>URL de fotografía</label><input id="a_foto"></div>
+      </div>
+      <div class="actions"><button class="btn btn-gold">Guardar agente</button><button type="button" class="btn btn-light" id="cancelarAgente">Limpiar</button></div>
+      <p class="status" id="msgAgente"></p>
+    </form>
+  </div>
+  <div class="panel"><h3>Equipo registrado</h3><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead><tbody id="tablaAgentes"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-contactos">
+  <div class="heading"><div><h1>Contactos interesados</h1><p>Solicitudes recibidas desde el sitio web.</p></div></div>
+  <div class="panel"><input class="search" id="buscarContacto" placeholder="Buscar contacto..."><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Propiedad</th><th>Mensaje</th><th>Fecha</th></tr></thead><tbody id="tablaContactos"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-visitas">
+  <div class="heading"><div><h1>Visitas</h1><p>Programación y seguimiento de visitas.</p></div></div>
+  <div class="panel"><h3 id="tituloFormVisita">Registrar visita</h3>
+    <form id="formVisita"><input type="hidden" id="v_id">
+      <div class="form-grid">
+        <div class="field"><label>Propiedad</label><select id="v_propiedad"></select></div>
+        <div class="field"><label>Nombre del cliente</label><input id="v_nombre"></div>
+        <div class="field"><label>Fecha de visita</label><input id="v_fecha" type="date"></div>
+        <div class="field"><label>Teléfono</label><input id="v_telefono"></div>
+        <div class="field full"><label>Comentario</label><textarea id="v_comentario"></textarea></div>
+      </div>
+      <div class="actions"><button class="btn btn-gold">Guardar visita</button><button type="button" class="btn btn-light" id="cancelarVisita">Limpiar</button></div>
+      <p class="status" id="msgVisita"></p>
+    </form>
+  </div>
+  <div class="panel"><h3>Visitas registradas</h3><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Propiedad</th><th>Fecha</th><th>Teléfono</th><th>Comentario</th><th>Acciones</th></tr></thead><tbody id="tablaVisitas"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-estimaciones">
+  <div class="heading"><div><h1>Estimaciones</h1><p>Registro de valores de referencia inmobiliaria.</p></div></div>
+  <div class="panel"><h3>Registrar estimación</h3>
+    <form id="formEstimacion">
+      <div class="form-grid">
+        <div class="field full"><label>Propiedad</label><select id="e_propiedad"></select></div>
+        <div class="field"><label>Valor catastral USD</label><input id="e_catastro" type="number" min="0" step="0.01"></div>
+        <div class="field"><label>Valor estimado USD</label><input id="e_estimado" type="number" min="0" step="0.01"></div>
+      </div>
+      <div class="actions"><button class="btn btn-gold">Guardar estimación</button></div><p class="status" id="msgEstimacion"></p>
+    </form>
+  </div>
+  <div class="panel"><h3>Historial de estimaciones</h3><div class="table-wrap"><table><thead><tr><th>Propiedad</th><th>Valor catastral</th><th>Valor estimado</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="tablaEstimaciones"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-usuarios">
+  <div class="heading"><div><h1>Usuarios</h1><p>Perfiles y roles de acceso al sistema.</p></div></div>
+  <div class="panel"><h3>Usuarios registrados</h3><p style="font-size:12px;color:#71808c">Las cuentas y contraseñas se administran mediante Supabase Authentication. Aquí se gestionan los perfiles y roles de la tabla usuarios.</p><div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Cuenta vinculada</th><th>Acciones</th></tr></thead><tbody id="tablaUsuarios"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-catalogos">
+  <div class="heading"><div><h1>Catálogos</h1><p>Tipos, operaciones y estados de propiedades.</p></div></div>
+  <div class="panel">
+    <h3>Administrar catálogos</h3>
+    <div class="form-grid">
+      <div class="field"><label>Catálogo</label><select id="c_tabla"><option value="tipos_propiedad">Tipos de propiedad</option><option value="operaciones">Operaciones</option><option value="estados_propiedad">Estados</option></select></div>
+      <div class="field"><label>Nombre</label><input id="c_nombre" placeholder="Nombre del registro"></div>
+    </div>
+    <div class="actions"><button class="btn btn-gold" id="guardarCatalogo">Agregar registro</button></div><p class="status" id="msgCatalogo"></p>
+  </div>
+  <div class="panel"><h3>Registros del catálogo</h3><div class="table-wrap"><table><thead><tr><th>ID</th><th>Nombre</th><th>Activo</th><th>Acciones</th></tr></thead><tbody id="tablaCatalogos"></tbody></table></div></div>
+</section>
+
+</div>
+</main>
+</div>
+<script type="module" src="/src/js/admin.js"></script>
+</body>
+</html>

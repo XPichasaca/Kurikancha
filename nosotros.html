@@ -1,0 +1,972 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nosotros | Kurikancha Bienes & Raíces</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --azul: #102b46;
+            --azul-claro: #183d60;
+            --dorado: #bd984e;
+            --dorado-claro: #e1c47f;
+            --blanco: #ffffff;
+            --fondo: #f7f7f5;
+            --texto: #444b53;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--blanco);
+            color: var(--texto);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            background: white;
+            border-bottom: 1px solid #eee4d2;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 250px;
+        }
+
+        .logo img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--azul);
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            color: var(--dorado);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--azul);
+            font-size: 14px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav a:hover,
+        nav a.activo {
+            color: var(--dorado);
+        }
+
+        nav .login {
+            background: var(--azul);
+            color: white;
+            padding: 12px 21px;
+            border-radius: 4px;
+        }
+
+        nav .login:hover {
+            background: var(--dorado);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            color: var(--azul);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* IMAGEN SUPERIOR */
+
+        .hero-nosotros {
+            width: 100%;
+            height: 390px;
+            overflow: hidden;
+        }
+
+        .hero-nosotros img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* GENERAL */
+
+        .contenedor {
+            max-width: 1180px;
+            margin: auto;
+            padding: 85px 25px;
+        }
+
+        .subtitulo {
+            color: var(--dorado);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .titulo {
+            font-family: 'Playfair Display', serif;
+            color: var(--azul);
+            font-size: 42px;
+            line-height: 1.25;
+            margin-bottom: 22px;
+        }
+
+        .linea-dorada {
+            width: 70px;
+            height: 3px;
+            background: var(--dorado);
+            margin: 20px 0 27px;
+        }
+
+        /* QUIENES SOMOS */
+
+        .quienes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .quienes-imagen {
+            position: relative;
+            padding: 0 15px 15px 0;
+        }
+
+        .quienes-imagen::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 75%;
+            height: 75%;
+            border-right: 3px solid var(--dorado);
+            border-bottom: 3px solid var(--dorado);
+            z-index: 0;
+        }
+
+        .quienes-imagen img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        }
+
+        .quienes-texto p {
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 19px;
+            color: #4d5863;
+            text-align: justify;
+        }
+
+        .frase {
+            margin-top: 25px;
+            padding: 18px 21px;
+            border-left: 4px solid var(--dorado);
+            background: #faf7f0;
+            color: var(--azul);
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-style: italic;
+        }
+
+        /* MISION Y VISION */
+
+        .mision-vision {
+            background: var(--fondo);
+            border-top: 1px solid #eee6d8;
+            border-bottom: 1px solid #eee6d8;
+        }
+
+        .encabezado-centro {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+        }
+
+        .encabezado-centro .linea-dorada {
+            margin: 20px auto;
+        }
+
+        .encabezado-centro > p {
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .tarjetas-mv {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .tarjeta-mv {
+            background: #fff;
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(16,43,70,.08);
+            transition: .3s;
+            position: relative;
+        }
+
+        .tarjeta-mv:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(16,43,70,.13);
+        }
+
+        .tarjeta-mv img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tarjeta-mv-contenido {
+            padding: 30px;
+            background: #faf7f0;
+        }
+
+        .icono-mv {
+            width: 55px;
+            height: 55px;
+            background: var(--azul);
+            color: var(--dorado-claro);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .tarjeta-mv h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--azul);
+            margin-bottom: 16px;
+        }
+
+        .tarjeta-mv p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #354b60;
+        }
+
+        /* VALORES */
+
+        .valores {
+            background: white;
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 45px;
+        }
+
+        .valor-card {
+            padding: 35px 22px 30px;
+            text-align: center;
+            background: #faf7f0;
+            border: 2px solid var(--azul);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .valor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(16,43,70,.12);
+        }
+
+        .valor-card i {
+            font-size: 36px;
+            color: var(--dorado);
+            margin-bottom: 20px;
+        }
+
+        .valor-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--azul);
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .valor-card p {
+            color: #354b60;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* FRANJA WIPHALA */
+
+        .franja-wiphala {
+            display: flex;
+            width: 100%;
+            height: 8px;
+        }
+
+        .franja-wiphala span {
+            flex: 1;
+        }
+
+        .franja-wiphala span:nth-child(1) {
+            background: #e53935;
+        }
+
+        .franja-wiphala span:nth-child(2) {
+            background: #f4c400;
+        }
+
+        .franja-wiphala span:nth-child(3) {
+            background: #43a047;
+        }
+
+        .franja-wiphala span:nth-child(4) {
+            background: #2196f3;
+        }
+
+        .franja-wiphala span:nth-child(5) {
+            background: #7b1fa2;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--azul);
+            color: white;
+            padding: 55px 25px 20px;
+            border-top: 4px solid var(--dorado);
+        }
+
+        .footer-container {
+            max-width: 1180px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 45px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .footer-logo h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        footer h4 {
+            color: var(--dorado-claro);
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        footer p,
+        footer a {
+            color: #dce2e8;
+            font-size: 13px;
+            line-height: 2.1;
+        }
+
+        footer a:hover {
+            color: var(--dorado-claro);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-contacto p {
+            margin-bottom: 8px;
+        }
+
+        .footer-contacto i {
+            color: var(--dorado-claro);
+            width: 22px;
+        }
+
+        .copyright {
+            max-width: 1180px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.15);
+            text-align: center;
+            color: #cbd3dc;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 89px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 25px 20px;
+                border-bottom: 1px solid #eee3d0;
+                box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            }
+
+            nav.abierto {
+                display: flex;
+            }
+
+            nav a {
+                padding: 13px 5px;
+                border-bottom: 1px solid #f1eee8;
+            }
+
+            nav .login {
+                margin-top: 10px;
+                text-align: center;
+            }
+
+            .quienes {
+                gap: 35px;
+            }
+
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-container {
+                padding: 10px 16px;
+            }
+
+            .logo {
+                min-width: 0;
+                gap: 8px;
+            }
+
+            .logo img {
+                width: 49px;
+                height: 49px;
+            }
+
+            .logo-text h1 {
+                font-size: 20px;
+            }
+
+            .logo-text p {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            nav {
+                top: 69px;
+            }
+
+            .hero-nosotros {
+                height: 250px;
+            }
+
+            .contenedor {
+                padding: 60px 20px;
+            }
+
+            .quienes,
+            .tarjetas-mv {
+                grid-template-columns: 1fr;
+            }
+
+            .quienes-imagen img {
+                height: 300px;
+            }
+
+            .titulo {
+                font-size: 33px;
+            }
+
+            .quienes-texto p {
+                font-size: 15px;
+            }
+
+            .frase {
+                font-size: 19px;
+            }
+
+            .tarjeta-mv img {
+                height: 210px;
+            }
+
+            .tarjeta-mv h3 {
+                font-size: 27px;
+            }
+
+            .tarjeta-mv p,
+            .valor-card p {
+                font-size: 14px;
+            }
+
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 13px;
+            }
+
+            .valor-card {
+                padding: 28px 13px 30px;
+            }
+
+            .valor-card h3 {
+                font-size: 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .valores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                <img src="/img/Emblema1.png" alt="Kurikancha">
+                <div class="logo-text">
+                    <h1>KURIKANCHA</h1>
+                    <p>BIENES & RAÍCES</p>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="menu">
+                <a href="index.html">Inicio</a>
+                <a href="propiedades.html">Propiedades</a>
+                <a href="nosotros.html" class="activo">Nosotros</a>
+                <a href="agentes.html">Agentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="login.html" class="login">Ingresar</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- IMAGEN SUPERIOR -->
+
+    <section class="hero-nosotros">
+        <img src="/img/DJI_0449.JPG" alt="Kurikancha Bienes y Raíces">
+    </section>
+
+
+    <!-- QUIENES SOMOS -->
+
+    <section class="contenedor">
+
+        <div class="quienes">
+
+            <div class="quienes-imagen">
+                <img src="/img/slide5.png" alt="Entorno y oportunidades inmobiliarias">
+            </div>
+
+            <div class="quienes-texto">
+
+                <div class="subtitulo">Conócenos</div>
+
+                <h2 class="titulo">Quiénes somos</h2>
+
+                <div class="linea-dorada"></div>
+
+                <p>
+                    Creemos que cada propiedad representa una oportunidad
+                    y cada decisión inmobiliaria merece confianza.
+                </p>
+
+                <p>
+                    En Kurikancha Bienes & Raíces trabajamos para acercar
+                    a las personas a sus objetivos inmobiliarios, facilitando
+                    procesos de compra, venta e inversión de propiedades.
+                </p>
+
+                <p>
+                    Nos comprometemos a brindar una atención personalizada,
+                    transparente y responsable, acompañando a nuestros
+                    clientes en cada etapa de sus proyectos.
+                </p>
+
+                <div class="frase">
+                    “Construimos confianza, conectamos oportunidades.”
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISION Y VISION -->
+
+    <section class="mision-vision">
+
+        <div class="contenedor">
+
+            <div class="encabezado-centro">
+                <div class="subtitulo">Nuestro propósito</div>
+                <h2 class="titulo">Misión y visión</h2>
+                <div class="linea-dorada"></div>
+                <p>
+                    Los objetivos que orientan nuestro trabajo y nuestro
+                    compromiso con cada cliente.
+                </p>
+            </div>
+
+            <div class="tarjetas-mv">
+
+                <article class="tarjeta-mv">
+
+                    <img src="/img/mision.jpg" alt="Nuestra misión">
+
+                    <div class="tarjeta-mv-contenido">
+
+                        <div class="icono-mv">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+
+                        <h3>Nuestra misión</h3>
+
+                        <p>
+                            Brindar servicios inmobiliarios confiables,
+                            transparentes y eficientes, acompañando a nuestros
+                            clientes en la compra, venta e inversión de
+                            propiedades, mediante una atención personalizada
+                            y un compromiso permanente con sus objetivos.
+                        </p>
+
+                    </div>
+
+                    <div class="franja-wiphala">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+
+                </article>
+
+
+                <article class="tarjeta-mv">
+
+                    <img src="/img/vision.jpg" alt="Nuestra visión">
+
+                    <div class="tarjeta-mv-contenido">
+
+                        <div class="icono-mv">
+                            <i class="fas fa-eye"></i>
+                        </div>
+
+                        <h3>Nuestra visión</h3>
+
+                        <p>
+                            Consolidarnos como una empresa inmobiliaria
+                            reconocida por su transparencia, innovación y
+                            calidad de servicio, generando oportunidades
+                            de inversión y contribuyendo al crecimiento
+                            de nuestros clientes y comunidades.
+                        </p>
+
+                    </div>
+
+                    <div class="franja-wiphala">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NUESTROS VALORES -->
+
+    <section class="valores">
+
+        <div class="contenedor">
+
+            <div class="encabezado-centro">
+
+                <div class="subtitulo">Lo que nos representa</div>
+
+                <h2 class="titulo">Nuestros valores</h2>
+
+                <div class="linea-dorada"></div>
+
+                <p>
+                    Los principios que orientan nuestro trabajo y la relación
+                    que construimos con cada cliente.
+                </p>
+
+            </div>
+
+            <div class="valores-grid">
+
+                <article class="valor-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Confianza</h3>
+                    <p>
+                        Construimos relaciones sólidas mediante un trato
+                        cercano y transparente.
+                    </p>
+                    <div class="franja-wiphala">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </article>
+
+                <article class="valor-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Compromiso</h3>
+                    <p>
+                        Trabajamos con dedicación para acompañar cada
+                        proyecto inmobiliario.
+                    </p>
+                    <div class="franja-wiphala">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </article>
+
+                <article class="valor-card">
+                    <i class="fas fa-scale-balanced"></i>
+                    <h3>Transparencia</h3>
+                    <p>
+                        Actuamos con claridad y honestidad en cada
+                        proceso y decisión.
+                    </p>
+                    <div class="franja-wiphala">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </article>
+
+                <article class="valor-card">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Responsabilidad</h3>
+                    <p>
+                        Asumimos cada gestión con seriedad y atención
+                        a las necesidades de nuestros clientes.
+                    </p>
+                    <div class="franja-wiphala">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FRANJA WIPHALA -->
+
+    <div class="franja-wiphala">
+        <span></span><span></span><span></span>
+        <span></span><span></span>
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div>
+
+                <div class="footer-logo">
+                    <img src="/img/Emblema1.png" alt="Kurikancha">
+                    <h3>KURIKANCHA</h3>
+                </div>
+
+                <p>
+                    Bienes & Raíces. Construimos confianza,
+                    conectamos oportunidades.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>Enlaces rápidos</h4>
+
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="propiedades.html">Propiedades</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="agentes.html">Agentes</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+
+            </div>
+
+            <div class="footer-contacto">
+
+                <h4>Contáctanos</h4>
+
+                <p>
+                    <i class="fas fa-location-dot"></i>
+                    Av. 24 de Mayo, Ingapirca
+                </p>
+
+                <p>
+                    <i class="fas fa-building"></i>
+                    Kurikancha Bienes & Raíces
+                </p>
+
+                <p>
+                    <i class="fas fa-globe"></i>
+                    Ecuador
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> Kurikancha Bienes & Raíces.
+            Todos los derechos reservados.
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('abierto');
+
+            const icon = menuToggle.querySelector('i');
+
+            if (menu.classList.contains('abierto')) {
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+
+        document.querySelectorAll('#menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('abierto');
+                menuToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

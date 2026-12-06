@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Kurikancha Bienes & Raíces</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;color:#263747;background:#fff}
+header{background:white;box-shadow:0 3px 15px #00000012;padding:13px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:65px;height:65px;object-fit:contain}
+.logo h2{font-family:'Playfair Display',serif;color:#102b46;font-size:23px}
+.logo span{display:block;color:#bd984e;font-size:11px;letter-spacing:3px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:#102b46;font-size:13px;font-weight:500}
+nav a:hover{color:#bd984e}
+nav .ingresar{background:#102b46;color:white;padding:11px 18px;border-radius:5px}
+.hero{height:280px;background:linear-gradient(#102b4660,#102b4660),url('/img/DJI_0449.JPG') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white}
+.hero h1{font-family:'Playfair Display',serif;font-size:45px}
+.hero p{font-size:14px;margin-top:12px}
+.contenedor{max-width:1150px;margin:auto;padding:60px 25px}
+.encabezado{text-align:center;margin-bottom:35px}
+.encabezado small{color:#bd984e;letter-spacing:3px;font-weight:600}
+.encabezado h2{font-family:'Playfair Display',serif;color:#102b46;font-size:35px;margin:10px 0}
+.encabezado p{font-size:13px;color:#687582}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tarjeta{background:#faf7f0;border:1px solid #e8dcc4;border-radius:14px;padding:30px 20px;text-align:center;box-shadow:0 8px 25px #102b4610;transition:.3s}
+.tarjeta:hover{transform:translateY(-5px);box-shadow:0 15px 30px #102b4620}
+.icono{width:58px;height:58px;margin:0 auto 17px;border-radius:50%;background:#102b46;color:#d5b36e;display:flex;align-items:center;justify-content:center;font-size:22px}
+.tarjeta h3{font-family:'Playfair Display',serif;color:#102b46;font-size:20px;margin-bottom:9px}
+.tarjeta p{font-size:13px;color:#687582;line-height:1.8}
+.tarjeta a{color:#a47d35;text-decoration:none;font-size:13px;font-weight:600;display:inline-block;margin-top:10px}
+.redes-section{margin-top:65px}
+.redes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.red-social{display:flex;align-items:center;gap:14px;padding:20px;background:#faf7f0;border:1px solid #e8dcc4;border-radius:12px;text-decoration:none;color:#102b46;transition:.3s}
+.red-social:hover{transform:translateY(-4px);background:#f3ead8}
+.red-social i{font-size:27px;color:#bd984e}
+.red-social strong{display:block;font-size:13px}
+.red-social span{font-size:11px;color:#687582}
+.contenido-contacto{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:65px;align-items:stretch}
+.panel{background:#faf7f0;border:1px solid #e8dcc4;border-radius:15px;padding:30px;box-shadow:0 8px 25px #102b4610}
+.panel h3{font-family:'Playfair Display',serif;font-size:26px;color:#102b46;margin-bottom:12px}
+.panel>p{font-size:13px;color:#687582;margin-bottom:22px;line-height:1.7}
+label{display:block;font-size:12px;font-weight:600;color:#102b46;margin:13px 0 6px}
+input,textarea{width:100%;padding:13px;border:1px solid #d9d0c1;border-radius:6px;font-family:inherit;font-size:13px;background:white;outline:none}
+input:focus,textarea:focus{border-color:#bd984e}
+textarea{height:120px;resize:vertical}
+.enviar{width:100%;padding:14px;background:#102b46;color:white;border:0;border-radius:6px;margin-top:17px;font-family:inherit;font-weight:600;cursor:pointer}
+.enviar:hover{background:#bd984e}
+.mapa{overflow:hidden;border-radius:12px;height:340px;border:1px solid #e8dcc4}
+.mapa iframe{width:100%;height:100%;border:0}
+.abrir-mapa{display:inline-block;margin-top:15px;background:#102b46;color:white;padding:12px 18px;border-radius:5px;text-decoration:none;font-size:12px}
+.abrir-mapa:hover{background:#bd984e}
+.wiphala{height:7px;background:linear-gradient(to right,#e53935 20%,#fbc02d 20% 40%,#43a047 40% 60%,#1976d2 60% 80%,#8e24aa 80%)}
+footer{background:#102b46;color:white;padding:35px 6%;text-align:center}
+footer h3{font-family:'Playfair Display',serif;color:#d5b36e;font-size:23px}
+footer p{font-size:12px;margin-top:9px;color:#d6dce2}
+.footer-redes{margin-top:18px}
+.footer-redes a{color:white;font-size:19px;margin:0 10px}
+@media(max-width:850px){.redes-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ header{flex-direction:column}
+ nav{justify-content:center;flex-wrap:wrap;gap:13px}
+ .hero{height:220px}.hero h1{font-size:33px}
+ .tarjetas,.redes-grid,.contenido-contacto{grid-template-columns:1fr}
+ .encabezado h2{font-size:29px}
+ .panel{padding:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  <img src="/img/Emblema1.png" alt="Kurikancha">
+  <div><h2>KURIKANCHA</h2><span>BIENES & RAÍCES</span></div>
+ </div>
+ <nav>
+  <a href="index.html">Inicio</a>
+  <a href="propiedades.html">Propiedades</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="agentes.html">Agentes</a>
+  <a href="contacto.html">Contacto</a>
+  <a class="ingresar" href="login.html">Ingresar</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <h1>Estamos para ayudarle</h1>
+  <p>Conectemos y hagamos realidad sus proyectos inmobiliarios</p>
+ </div>
+</section>
+
+<main class="contenedor">
+
+ <div class="encabezado">
+  <small>ESTAMOS A SU DISPOSICIÓN</small>
+  <h2>Comuníquese con nosotros</h2>
+  <p>Será un gusto atender sus consultas y brindarle información.</p>
+ </div>
+
+ <section class="tarjetas">
+  <article class="tarjeta">
+   <div class="icono"><i class="fas fa-phone"></i></div>
+   <h3>Teléfono</h3>
+   <p>Comuníquese directamente con nuestro equipo.</p>
+   <a href="tel:+593984173511">098 417 3511</a>
+  </article>
+
+  <article class="tarjeta">
+   <div class="icono"><i class="fas fa-location-dot"></i></div>
+   <h3>Ubicación</h3>
+   <p>Av. 24 de Mayo, Ingapirca, cantón Cañar, Ecuador.</p>
+   <a href="https://www.google.com/maps?q=-2.554494044496967,-78.93904245981248" target="_blank">Ver ubicación</a>
+  </article>
+
+  <article class="tarjeta">
+   <div class="icono"><i class="fas fa-handshake"></i></div>
+   <h3>Atención personalizada</h3>
+   <p>Estamos disponibles para conversar sobre sus necesidades inmobiliarias.</p>
+   <a href="https://wa.me/593984173511" target="_blank">Escribir por WhatsApp</a>
+  </article>
+ </section>
+
+ <section class="redes-section">
+  <div class="encabezado">
+   <small>SÍGANOS Y CONECTE CON NOSOTROS</small>
+   <h2>Estamos en redes sociales</h2>
+   <p>Conozca nuestras novedades, publicaciones y propiedades.</p>
+  </div>
+
+  <div class="redes-grid">
+   <a class="red-social" href="https://wa.me/593984173511" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <div><strong>WhatsApp</strong><span>Escríbanos directamente</span></div>
+   </a>
+
+   <a class="red-social" href="https://www.facebook.com/profile.php?id=61577728464315" target="_blank">
+    <i class="fab fa-facebook"></i>
+    <div><strong>Facebook</strong><span>Visite nuestra página</span></div>
+   </a>
+
+   <a class="red-social" href="https://www.tiktok.com/@kurikancha.bienes" target="_blank">
+    <i class="fab fa-tiktok"></i>
+    <div><strong>TikTok</strong><span>@kurikancha.bienes</span></div>
+   </a>
+
+   <a class="red-social" href="tel:+593984173511">
+    <i class="fas fa-phone"></i>
+    <div><strong>Llámenos</strong><span>098 417 3511</span></div>
+   </a>
+  </div>
+ </section>
+
+ <section class="contenido-contacto">
+
+  <div class="panel">
+   <h3>Envíenos un mensaje</h3>
+   <p>Complete los siguientes campos. Su mensaje se preparará para enviarse mediante WhatsApp.</p>
+
+   <form id="formContacto">
+    <label for="nombre">Nombre completo</label>
+    <input type="text" id="nombre" placeholder="Ingrese su nombre" required>
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" placeholder="Su número de contacto">
+
+    <label for="asunto">¿En qué podemos ayudarle?</label>
+    <input type="text" id="asunto" placeholder="Ej. Compra de terreno" required>
+
+    <label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" placeholder="Escriba su mensaje..." required></textarea>
+
+    <button class="enviar" type="submit"><i class="fab fa-whatsapp"></i> Enviar mensaje</button>
+   </form>
+  </div>
+
+  <div class="panel">
+   <h3>Visítenos</h3>
+   <p>Estamos ubicados en Ingapirca, cantón Cañar. Consulte el mapa para orientarse y planificar su visita.</p>
+
+   <div class="mapa">
+    <iframe src="https://www.google.com/maps/embed?pb=!4v1796526567368!6m8!1m7!1sCAoSHENJQUJJaEFUTWNJU1dhTGRMdFdDOExic1NjWDc.!2m2!1d-2.554494044496967!2d-78.93904245981248!3f167.40667977941368!4f28.639671956745715!5f1.1924812503605782" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   </div>
+
+   <a class="abrir-mapa" href="https://www.google.com/maps?q=-2.554494044496967,-78.93904245981248" target="_blank">
+    <i class="fas fa-map-location-dot"></i> Abrir en Google Maps
+   </a>
+  </div>
+
+ </section>
+
+</main>
+
+<div class="wiphala"></div>
+
+<footer>
+ <h3>KURIKANCHA BIENES & RAÍCES</h3>
+ <p>Av. 24 de Mayo · Ingapirca · Cañar · Ecuador</p>
+ <div class="footer-redes">
+  <a href="https://www.facebook.com/profile.php?id=61577728464315" target="_blank"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.tiktok.com/@kurikancha.bienes" target="_blank"><i class="fab fa-tiktok"></i></a>
+  <a href="https://wa.me/593984173511" target="_blank"><i class="fab fa-whatsapp"></i></a>
+ </div>
+ <p>© 2026 Kurikancha Bienes & Raíces. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+document.getElementById('formContacto').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const nombre=document.getElementById('nombre').value.trim();
+ const telefono=document.getElementById('telefono').value.trim();
+ const asunto=document.getElementById('asunto').value.trim();
+ const mensaje=document.getElementById('mensaje').value.trim();
+
+ const texto=`Hola, Kurikancha Bienes & Raíces.%0A%0A`+
+ `Nombre: ${nombre}%0A`+
+ `Teléfono: ${telefono}%0A`+
+ `Asunto: ${asunto}%0A`+
+ `Mensaje: ${mensaje}`;
+
+ window.open('https://wa.me/593984173511?text='+encodeURIComponent(
+ `Hola, Kurikancha Bienes & Raíces.\nNombre: ${nombre}\nTeléfono: ${telefono}\nAsunto: ${asunto}\nMensaje: ${mensaje}`
+ ),'_blank');
+});
+</script>
+
+</body>
+</html>

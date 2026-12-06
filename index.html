@@ -1,0 +1,1818 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kurikancha Bienes & Raíces. Compra, venta y asesoría inmobiliaria.">
+    <title>Kurikancha | Bienes & Raíces</title>
+
+    <style>
+        :root {
+            --azul: #142b46;
+            --azul-claro: #294b6b;
+            --dorado: #c9a64b;
+            --dorado-oscuro: #a9822d;
+            --crema: #f7f5ef;
+            --blanco: #ffffff;
+            --texto: #263442;
+            --gris: #6f7882;
+            --borde: #e8e2d3;
+            --sombra: 0 8px 28px rgba(20,43,70,.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--crema);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 42px;
+        }
+
+        .section-title small {
+            color: var(--dorado-oscuro);
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            color: var(--azul);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin: 10px 0;
+        }
+
+        .section-title p {
+            color: var(--gris);
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-dorado {
+            background: var(--dorado);
+            color: var(--blanco);
+        }
+
+        .btn-dorado:hover {
+            background: var(--dorado-oscuro);
+            transform: translateY(-3px);
+        }
+
+        .btn-blanco {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-blanco:hover {
+            background: white;
+            color: var(--azul);
+        }
+
+        /* =====================================
+           ENCABEZADO
+        ===================================== */
+
+        .header {
+            width: 100%;
+            background: var(--blanco);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--dorado);
+            box-shadow: 0 3px 15px rgba(20,43,70,.07);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1500px;
+            min-height: 108px;
+            margin: auto;
+            padding: 12px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .brand-emblem {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            color: var(--dorado);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .brand-subtitle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 2px solid var(--dorado);
+            padding-left: 13px;
+            margin-left: 5px;
+        }
+
+        .brand-subtitle h2 {
+            color: var(--azul);
+            font-family: Georgia, serif;
+            font-size: 1.05rem;
+            letter-spacing: 1.5px;
+            margin: 0 0 5px;
+            white-space: nowrap;
+        }
+
+        .brand-subtitle span {
+            color: var(--dorado-oscuro);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 24px;
+            margin-left: auto;
+        }
+
+        .nav a {
+            position: relative;
+            color: var(--azul);
+            font-size: .94rem;
+            font-weight: 650;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .nav a:not(.btn-login)::after {
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--dorado);
+            transition: .3s;
+        }
+
+        .nav a:hover {
+            color: var(--dorado-oscuro);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            padding: 11px 19px;
+            border-radius: 5px;
+            background: var(--azul);
+            color: white !important;
+        }
+
+        .btn-login:hover {
+            background: var(--dorado-oscuro);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--azul);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* =====================================
+           CARRUSEL PRINCIPAL
+        ===================================== */
+
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 570px;
+            overflow: hidden;
+            background: var(--azul);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(10,25,43,.82),
+                rgba(10,25,43,.38)
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: min(1200px, 90%);
+            min-height: 570px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .hero-content small {
+            color: var(--dorado);
+            font-size: .9rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h2 {
+            max-width: 750px;
+            margin: 18px 0;
+            font-family: Georgia, serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.12;
+        }
+
+        .hero-content p {
+            max-width: 600px;
+            margin-bottom: 28px;
+            color: rgba(255,255,255,.9);
+            font-size: 1.08rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-arrow {
+            position: absolute;
+            z-index: 5;
+            top: 50%;
+            width: 48px;
+            height: 48px;
+            transform: translateY(-50%);
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 50%;
+            background: rgba(255,255,255,.15);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .hero-arrow:hover {
+            background: var(--dorado);
+            border-color: var(--dorado);
+        }
+
+        .hero-arrow.prev {
+            left: 25px;
+        }
+
+        .hero-arrow.next {
+            right: 25px;
+        }
+
+        .hero-dots {
+            position: absolute;
+            z-index: 5;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .hero-dot {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.55);
+            cursor: pointer;
+        }
+
+        .hero-dot.active {
+            width: 30px;
+            border-radius: 10px;
+            background: var(--dorado);
+        }
+
+        /* =====================================
+           BUSCADOR
+        ===================================== */
+
+        .search-section {
+            position: relative;
+            z-index: 10;
+            margin-top: -35px;
+        }
+
+        .search-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+            padding: 25px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: var(--sombra);
+        }
+
+        .search-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--azul);
+            font-size: .85rem;
+            font-weight: 800;
+        }
+
+        .search-field select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid var(--borde);
+            border-radius: 5px;
+            background: #fff;
+            color: var(--texto);
+        }
+
+        .search-box button {
+            min-height: 46px;
+            border: 0;
+        }
+
+        /* =====================================
+           PROPIEDADES
+        ===================================== */
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .property-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px rgba(20,43,70,.14);
+        }
+
+        .property-image-wrap {
+            position: relative;
+            height: 225px;
+            overflow: hidden;
+            background: #e9e4d8;
+        }
+
+        .property-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .property-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 6px 13px;
+            border-radius: 30px;
+            background: #28623b;
+            color: #fff;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .property-tag.vendido {
+            background: #737b83;
+        }
+
+        .property-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 21px;
+        }
+
+        .property-type {
+            color: var(--dorado-oscuro);
+            font-size: .74rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .property-info h3 {
+            margin: 9px 0;
+            color: var(--azul);
+            font-family: Georgia, serif;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .property-location {
+            margin-bottom: 12px;
+            color: var(--gris);
+            font-size: .82rem;
+        }
+
+        .property-info p {
+            margin-bottom: 12px;
+            color: #59636d;
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        .property-features {
+            margin: 0 0 12px;
+            color: var(--gris);
+            font-size: .8rem;
+        }
+
+        .property-price {
+            margin-top: auto;
+            color: var(--dorado-oscuro);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .property-actions {
+            margin-top: 15px;
+        }
+
+        .btn-detail {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            background: var(--azul);
+            color: white;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+
+        .btn-detail:hover {
+            background: var(--dorado-oscuro);
+        }
+
+        .property-sold-note {
+            display: inline-block;
+            padding: 9px 12px;
+            border-radius: 6px;
+            background: #f0f1f2;
+            color: #59636d;
+            font-size: .78rem;
+            font-weight: 700;
+        }
+
+        .properties-note {
+            margin-top: 22px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        .property-card[hidden] {
+            display: none !important;
+        }
+</style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         CABECERA PRINCIPAL
+    ====================================== -->
+
+    <header class="header">
+        <div class="header-container">
+
+            <a href="index.html" class="brand">
+                <img src="/img/Emblema1.png"
+                     alt="Kurikancha"
+                     class="brand-emblem">
+
+                <div class="brand-title">
+                    <h1>KURIKANCHA</h1>
+                </div>
+
+                <div class="brand-subtitle">
+                    <h2>BIENES & RAÍCES</h2>
+                    <span>INVERSIONES SEGURAS</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menú">
+                ☰
+            </button>
+
+            <nav class="nav" id="nav-menu">
+                <a href="index.html">Inicio</a>
+                <a href="#propiedades">Propiedades</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="login.html" class="btn-login">
+                    Ingresar al sistema
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- =====================================
+         CARRUSEL PRINCIPAL
+    ====================================== -->
+
+    <section class="hero" id="inicio">
+
+        <!-- IMAGEN 1 -->
+        <div class="hero-slide active"
+             style="background-image:url('/img/slide1.jpg');">
+
+            <div class="hero-content">
+                <small>Kurikancha Bienes & Raíces</small>
+
+                <h2>Encuentra el lugar ideal para tu futuro</h2>
+
+                <p>
+                    Te acompañamos en la compra, venta y asesoría
+                    de propiedades con seguridad y confianza.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#propiedades" class="btn btn-dorado">
+                        Ver propiedades
+                    </a>
+
+                    <a href="contacto.html" class="btn btn-blanco">
+                        Contáctanos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- IMAGEN 2 -->
+        <div class="hero-slide"
+             style="background-image:url('/img/slide2.jpg');">
+
+            <div class="hero-content">
+                <small>Oportunidades inmobiliarias</small>
+
+                <h2>Invierte con visión y seguridad</h2>
+
+                <p>
+                    Descubre terrenos, casas y propiedades
+                    para desarrollar tus proyectos.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#propiedades" class="btn btn-dorado">
+                        Explorar propiedades
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- IMAGEN 3 -->
+        <div class="hero-slide"
+             style="background-image:url('/img/slide3.jpg');">
+
+            <div class="hero-content">
+                <small>Tu aliado inmobiliario</small>
+
+                <h2>Construimos oportunidades contigo</h2>
+
+                <p>
+                    Asesoría inmobiliaria, comercialización
+                    y acompañamiento durante todo el proceso.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="contacto.html" class="btn btn-dorado">
+                        Solicitar información
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FLECHAS -->
+        <button class="hero-arrow prev"
+                id="anterior"
+                aria-label="Imagen anterior">
+            &#10094;
+        </button>
+
+        <button class="hero-arrow next"
+                id="siguiente"
+                aria-label="Imagen siguiente">
+            &#10095;
+        </button>
+
+
+        <!-- INDICADORES -->
+        <div class="hero-dots">
+            <button class="hero-dot active"
+                    aria-label="Mostrar imagen 1"></button>
+
+            <button class="hero-dot"
+                    aria-label="Mostrar imagen 2"></button>
+
+            <button class="hero-dot"
+                    aria-label="Mostrar imagen 3"></button>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         BUSCADOR DE PROPIEDADES
+    ====================================== -->
+
+    <section class="search-section">
+        <div class="container">
+
+            <form class="search-box" id="form-busqueda">
+
+                <div class="search-field">
+                    <label for="tipo-busqueda">
+                        Tipo de propiedad
+                    </label>
+
+                    <select id="tipo-busqueda">
+                        <option value="">Todos los tipos</option>
+                        <option value="CASA">Casas</option>
+                        <option value="TERRENO">Terrenos</option>
+                        <option value="DEPARTAMENTO">Departamentos</option>
+                        <option value="FINCA">Fincas</option>
+                        <option value="LOCAL COMERCIAL">Locales comerciales</option>
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label for="operacion-busqueda">
+                        Operación
+                    </label>
+
+                    <select id="operacion-busqueda">
+                        <option value="">Todas las operaciones</option>
+                        <option value="VENTA">Venta</option>
+                        <option value="ALQUILER">Alquiler</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-dorado">
+                    Buscar propiedades
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- =====================================
+         CATÁLOGO DE PROPIEDADES
+    ====================================== -->
+
+    <section class="section properties-section" id="propiedades">
+
+        <div class="container">
+
+            <div class="section-title">
+                <small>NUESTRO PORTAFOLIO</small>
+                <h2>PROPIEDADES DESTACADAS</h2>
+                <p>
+                    Encuentra oportunidades para vivir, invertir
+                    y desarrollar tus proyectos.
+                </p>
+            </div>
+
+            <div class="properties-grid" id="lista-propiedades">
+
+                <!-- PROPIEDAD 1 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Terreno y casa en Hornapala"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>VENTA DE TERRENO Y CASA</h3>
+                        <div class="property-location">
+                            📍 Comunidad de Hornapala, cantón Déleg
+                        </div>
+                        <p>
+                            Terreno, vivienda y espacio destinado
+                            a actividades de ganadería.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 2 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casa en Tambo Real"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>HERMOSA CASA EN EL CANTÓN EL TAMBO</h3>
+                        <div class="property-location">
+                            📍 Ciudadela Tambo Real, cerca de la Panamericana
+                        </div>
+                        <p>
+                            Casa de dos plantas. Primera planta con garaje,
+                            espacio para huertos, cocina, comedor, baño,
+                            local comercial y área de lavado. Segunda planta
+                            con tres cuartos, dos baños, cocina y comedor.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 3 -->
+                <article class="property-card"
+                    data-tipo="TERRENO" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Terreno en El Tambo"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">TERRENO · VENTA</span>
+                        <h3>LINDO TERRENO EN EL CANTÓN EL TAMBO</h3>
+                        <div class="property-location">
+                            📍 Ciudadela Municipal, El Tambo
+                        </div>
+                        <p>
+                            Terreno apto para vivienda, cuenta con
+                            servicios básicos y se encuentra en una
+                            zona poblada.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 4 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casa en el centro de Cañar"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>CASA DE DOS PLANTAS EN EL CENTRO DE CAÑAR</h3>
+                        <div class="property-location">
+                            📍 Calles Bolívar y Tarqui, cerca del parque central
+                        </div>
+                        <p>
+                            Casa con local comercial, patio amplio,
+                            espacio para lavado de ropa, baño social,
+                            cocina, bodega y cinco dormitorios en
+                            la segunda planta.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 5 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casa en ciudadela Ángel María Iglesias"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>CASA EN CIUDADELA ÁNGEL MARÍA IGLESIAS</h3>
+                        <div class="property-location">
+                            📍 Ciudad de Cañar, cerca de la Fiscalía
+                        </div>
+                        <p>
+                            Casa de dos plantas con espacio para local
+                            comercial, garaje, cocina, área de lavado,
+                            baño, patio, espacio verde, sala y cuatro
+                            habitaciones.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 6 -->
+                <article class="property-card"
+                    data-tipo="TERRENO" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Propiedad de cuatro hectáreas en Coyoctor"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag">DISPONIBLE</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">TERRENO · VENTA</span>
+                        <h3>ESPECTACULAR PROPIEDAD DE 4 HECTÁREAS</h3>
+                        <div class="property-location">
+                            📍 Coyoctor, Valle Sagrado, cerca de la Panamericana
+                        </div>
+                        <p>
+                            Propiedad ideal para agricultura, ganadería
+                            y desarrollo de proyectos turísticos.
+                        </p>
+                        <div class="property-features">4 hectáreas</div>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <a href="contacto.html" class="btn-detail">
+                                CONSULTAR PROPIEDAD
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 7 -->
+                <article class="property-card"
+                    data-tipo="TERRENO" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Terreno en Chorocopte"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag">DISPONIBLE</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">TERRENO · VENTA</span>
+                        <h3>TERRENO JUNTO A LA LAGUNA DE ESTERO</h3>
+                        <div class="property-location">
+                            📍 Parroquia Chorocopte, cantón Cañar
+                        </div>
+                        <p>
+                            Propiedad apta para agricultura y ganadería.
+                            Cuenta con dos vías de acceso y servicio
+                            básico de energía eléctrica.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <a href="contacto.html" class="btn-detail">
+                                CONSULTAR PROPIEDAD
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 8 -->
+                <article class="property-card"
+                    data-tipo="TERRENO" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casas y terreno en Gualaceo"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">TERRENO · VENTA</span>
+                        <h3>CASAS Y TERRENO EN EL CANTÓN GUALACEO</h3>
+                        <div class="property-location">
+                            📍 Vía al cantón Gualaceo
+                        </div>
+                        <p>
+                            Dos casas de dos plantas con servicios básicos.
+                            El terreno es apto para agricultura y cultivo
+                            de árboles frutales.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 9 -->
+                <article class="property-card"
+                    data-tipo="TERRENO" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casa y terreno en Hornapala"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">TERRENO · VENTA</span>
+                        <h3>CASA Y TERRENO EN HORNAPALA</h3>
+                        <div class="property-location">
+                            📍 Comunidad de Hornapala, cantón Déleg
+                        </div>
+                        <p>
+                            Casa de dos plantas con patio, baño,
+                            dormitorios, espacio para lavado de ropa,
+                            cocina y terreno apto para agricultura.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 10 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Vivienda moderna de dos plantas"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>VIVIENDA DE DOS PLANTAS CON ACABADOS MODERNOS</h3>
+                        <div class="property-location">
+                            📍 Ubicación no especificada en el registro
+                        </div>
+                        <p>
+                            Vivienda con sala, comedor, dormitorio,
+                            baño y garaje en la primera planta.
+                            En la segunda planta cuenta con cuatro
+                            dormitorios con baños privados y balcón.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 11 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casa moderna en la ciudad de Cañar"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>CASA MODERNA EN LA CIUDAD DE CAÑAR</h3>
+                        <div class="property-location">
+                            📍 Calle Justiniano Crespo, cerca de la feria libre
+                        </div>
+                        <p>
+                            Casa de dos plantas con cocina, comedor,
+                            baños, dormitorios y espacio para lavado
+                            de ropa.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <!-- PROPIEDAD 12 -->
+                <article class="property-card"
+                    data-tipo="CASA" data-operacion="VENTA">
+
+                    <div class="property-image-wrap">
+                        <img src="/img/DJI_0449.JPG"
+                             alt="Casa de dos plantas en la Panamericana"
+                             onerror="this.src='/img/slide1.jpg'">
+                        <span class="property-tag vendido">VENDIDO</span>
+                    </div>
+
+                    <div class="property-info">
+                        <span class="property-type">CASA · VENTA</span>
+                        <h3>CASA DE DOS PLANTAS EN LA PANAMERICANA</h3>
+                        <div class="property-location">
+                            📍 Ciudad de Cañar, junto a la Panamericana
+                        </div>
+                        <p>
+                            Casa con dos accesos, salón social,
+                            garaje para dos vehículos, sala amplia,
+                            cocina, comedor, seis habitaciones y
+                            minidepartamento en el subterráneo.
+                        </p>
+                        <div class="property-price">Precio: consultar</div>
+                        <div class="property-actions">
+                            <span class="property-sold-note">Propiedad vendida</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="properties-note" id="properties-note">
+                Se muestran las 12 propiedades registradas.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         SERVICIOS
+    ====================================== -->
+
+    <section class="section" id="servicios">
+
+        <div class="container">
+
+            <div class="section-title">
+                <small>LO QUE HACEMOS</small>
+                <h2>NUESTROS SERVICIOS</h2>
+                <p>
+                    Soluciones inmobiliarias para cada necesidad.
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <article class="service-card">
+                    <div class="service-icon">⌂</div>
+                    <h3>Compra de propiedades</h3>
+                    <p>
+                        Te ayudamos a encontrar la propiedad
+                        que se ajuste a tus necesidades.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">◆</div>
+                    <h3>Venta de propiedades</h3>
+                    <p>
+                        Promocionamos y comercializamos terrenos,
+                        casas y otros bienes inmuebles.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">▦</div>
+                    <h3>Asesoría inmobiliaria</h3>
+                    <p>
+                        Acompañamiento y orientación durante
+                        el proceso de negociación.
+                    </p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">⌖</div>
+                    <h3>Inversiones</h3>
+                    <p>
+                        Identificamos oportunidades para
+                        proyectos inmobiliarios y productivos.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         NOSOTROS
+    ====================================== -->
+
+    <section class="section about-section" id="nosotros">
+
+        <div class="container about-grid">
+
+            <div class="about-image">
+                <img src="/img/Emblema1.png"
+                     alt="Kurikancha Bienes y Raíces">
+            </div>
+
+            <div class="about-content">
+
+                <small>CONÓCENOS</small>
+
+                <h2>Kurikancha Bienes & Raíces</h2>
+
+                <p>
+                    Somos una empresa orientada a la intermediación
+                    y asesoría inmobiliaria, comprometida con brindar
+                    atención responsable y acompañamiento a nuestros
+                    clientes en sus decisiones de inversión.
+                </p>
+
+                <p>
+                    Trabajamos para conectar a propietarios y
+                    compradores, promoviendo oportunidades
+                    inmobiliarias en Cañar y otros sectores.
+                </p>
+
+                <div class="about-manager">
+                    <strong>Ab. Isidoro Pichasaca Guaman</strong>
+                    <span>Gerente y administrador inmobiliario</span>
+                </div>
+
+                <a href="contacto.html" class="btn btn-dorado">
+                    Comunícate con nosotros
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+<!-- =========================
+     SECCIÓN DE VIDEOS
+========================= -->
+<section class="video-section" id="videos">
+    <div class="section-heading">
+        <span class="section-tag">CONOCE KURIKANCHA</span>
+        <h2>Nuestros proyectos en imágenes</h2>
+        <p>Conoce los espacios y oportunidades que tenemos para ti.</p>
+    </div>
+
+    <div class="video-container">
+        <video controls preload="metadata" poster="/img/slide1.jpg">
+            <source src="/videos/presentacion.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+        </video>
+    </div>
+
+    <p class="video-caption">
+        Kurikancha Bienes & Raíces — confianza y oportunidades para invertir.
+    </p>
+</section>
+
+<!-- =========================
+     CONTACTO
+========================= -->
+<section class="contact-banner" id="contacto">
+    <div class="contact-content">
+        <span class="section-tag">ESTAMOS PARA AYUDARTE</span>
+        <h2>¿Buscas una propiedad o deseas vender tu terreno?</h2>
+        <p>
+            Te acompañamos en la compra, venta y asesoramiento inmobiliario.
+            Contáctanos y conoce nuestras oportunidades.
+        </p>
+
+        <div class="contact-buttons">
+            <a href="https://www.tiktok.com/@kurikancha.bienes"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-contact">
+                <i class="fab fa-tiktok"></i> Visítanos en TikTok
+            </a>
+
+            <a href="mailto:contacto@kurikancha.com"
+               class="btn-contact btn-outline">
+                <i class="fas fa-envelope"></i> Escríbenos
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     PIE DE PÁGINA
+========================= -->
+<footer class="footer">
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+            <img src="/img/Emblema1.png" alt="Kurikancha">
+            <h3>KURIKANCHA</h3>
+            <p>BIENES & RAÍCES</p>
+            <span>Confianza, inversión y oportunidades.</span>
+        </div>
+
+        <div class="footer-column">
+            <h3>Enlaces rápidos</h3>
+            <a href="#inicio">Inicio</a>
+            <a href="#propiedades">Propiedades</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Nuestros servicios</h3>
+            <a href="#servicios">Compra de propiedades</a>
+            <a href="#servicios">Venta de terrenos</a>
+            <a href="#servicios">Asesoría inmobiliaria</a>
+            <a href="#servicios">Gestión inmobiliaria</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Redes sociales</h3>
+            <a href="https://www.tiktok.com/@kurikancha.bienes"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+            <p>Av. 24 de Mayo, Ingapirca</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © <span id="anio"></span> Kurikancha Bienes & Raíces.
+            Todos los derechos reservados.
+        </p>
+        <p>Dirección inmobiliaria: Ab. Isidoro Pichasaca Guaman</p>
+    </div>
+</footer>
+
+<!-- =========================
+     ESTILOS ADICIONALES
+========================= -->
+<style>
+/* SERVICIOS */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.service-card {
+    background: #fff;
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #eee4ca;
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: #c49a38;
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5edda;
+    color: #a77b19;
+    font-size: 27px;
+}
+
+.service-card h3 {
+    color: #172b43;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* NOSOTROS */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 18px;
+    display: block;
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
+}
+
+.about-content h2 {
+    color: #172b43;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.about-content p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.about-manager {
+    border-left: 4px solid #c49a38;
+    padding: 12px 18px;
+    margin-top: 25px;
+    background: #f8f4e9;
+}
+
+.about-manager strong {
+    display: block;
+    color: #172b43;
+    margin-bottom: 5px;
+}
+
+/* VIDEOS */
+.video-section {
+    padding: 75px 7%;
+    background: #f7f5ef;
+    text-align: center;
+}
+
+.video-container {
+    max-width: 900px;
+    margin: 35px auto 15px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #111;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+    max-height: 510px;
+}
+
+.video-caption {
+    color: #666;
+    font-size: 14px;
+}
+
+/* CONTACTO */
+.contact-banner {
+    padding: 75px 7%;
+    background: linear-gradient(120deg, #14283e, #263d52);
+    color: white;
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.contact-content h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.contact-content p {
+    color: #e3e3e3;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-contact {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 7px;
+    background: #c49a38;
+    color: #172b43;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-contact:hover {
+    background: #e2bd65;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #d5b45f;
+    color: white;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+    background: #101d2b;
+    color: white;
+    padding: 55px 7% 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 40px;
+}
+
+.footer-brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.footer-brand h3 {
+    color: #d6b45c;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    color: #d6b45c;
+    font-size: 13px;
+    margin: 5px 0 12px;
+}
+
+.footer-brand span,
+.footer-column p {
+    color: #c4cbd2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-column h3 {
+    color: #d6b45c;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    color: #d3d8de;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.footer-column a:hover {
+    color: #e2bd65;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #aeb8c2;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .services-grid,
+    .footer-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content h2 {
+        font-size: 26px;
+    }
+
+    .contact-banner,
+    .video-section {
+        padding: 55px 5%;
+    }
+
+    .footer {
+        padding: 45px 6% 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about-content h2 {
+        font-size: 27px;
+    }
+}
+</style>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // AÑO AUTOMÁTICO
+    const anio = document.getElementById("anio");
+    if (anio) {
+        anio.textContent = new Date().getFullYear();
+    }
+
+    // MENÚ MÓVIL
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+        });
+
+        navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("active");
+            });
+        });
+    }
+
+    // CARRUSEL
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+    const anterior = document.getElementById("anterior");
+    const siguiente = document.getElementById("siguiente");
+
+    let indiceActual = 0;
+    let intervaloCarrusel;
+
+    function mostrarSlide(indice) {
+        if (!slides.length) return;
+
+        indiceActual = (indice + slides.length) % slides.length;
+
+        slides.forEach(function (slide, i) {
+            slide.classList.toggle("active", i === indiceActual);
+        });
+
+        dots.forEach(function (dot, i) {
+            dot.classList.toggle("active", i === indiceActual);
+        });
+    }
+
+    function iniciarCarrusel() {
+        if (intervaloCarrusel) {
+            clearInterval(intervaloCarrusel);
+        }
+
+        if (slides.length > 1) {
+            intervaloCarrusel = setInterval(function () {
+                mostrarSlide(indiceActual + 1);
+            }, 5000);
+        }
+    }
+
+    if (slides.length) {
+        mostrarSlide(0);
+        iniciarCarrusel();
+    }
+
+    if (anterior) {
+        anterior.addEventListener("click", function () {
+            mostrarSlide(indiceActual - 1);
+            iniciarCarrusel();
+        });
+    }
+
+    if (siguiente) {
+        siguiente.addEventListener("click", function () {
+            mostrarSlide(indiceActual + 1);
+            iniciarCarrusel();
+        });
+    }
+
+    dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () {
+            mostrarSlide(i);
+            iniciarCarrusel();
+        });
+    });
+
+    // BUSCADOR DE PROPIEDADES
+    const formulario = document.getElementById("form-busqueda");
+    const tipoBusqueda = document.getElementById("tipo-busqueda");
+    const operacionBusqueda = document.getElementById("operacion-busqueda");
+
+    const propiedades = document.querySelectorAll(
+        "#propiedades .property-card"
+    );
+
+    const notaPropiedades = document.getElementById("properties-note");
+
+    function filtrarPropiedades() {
+        const tipo = tipoBusqueda ? tipoBusqueda.value : "";
+        const operacion = operacionBusqueda ? operacionBusqueda.value : "";
+
+        let visibles = 0;
+
+        propiedades.forEach(function (propiedad) {
+            const tipoPropiedad = propiedad.dataset.tipo || "";
+            const operacionPropiedad = propiedad.dataset.operacion || "";
+
+            const coincideTipo =
+                !tipo || tipoPropiedad.toUpperCase() === tipo.toUpperCase();
+
+            const coincideOperacion =
+                !operacion ||
+                operacionPropiedad.toUpperCase() === operacion.toUpperCase();
+
+            const mostrar = coincideTipo && coincideOperacion;
+
+            propiedad.style.display = mostrar ? "" : "none";
+
+            if (mostrar) visibles++;
+        });
+
+        if (notaPropiedades) {
+            notaPropiedades.textContent =
+                visibles + " propiedad(es) encontrada(s).";
+        }
+    }
+
+    if (formulario) {
+        formulario.addEventListener("submit", function (event) {
+            event.preventDefault();
+            filtrarPropiedades();
+        });
+    }
+
+    if (tipoBusqueda) {
+        tipoBusqueda.addEventListener("change", filtrarPropiedades);
+    }
+
+    if (operacionBusqueda) {
+        operacionBusqueda.addEventListener("change", filtrarPropiedades);
+    }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro equipo | Kurikancha Bienes & Raíces</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;color:#263747;background:#fff}
+header{background:#fff;box-shadow:0 3px 15px #00000012;padding:13px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:65px;height:65px;object-fit:contain}
+.logo h2{font-family:'Playfair Display',serif;color:#102b46;font-size:23px}
+.logo span{display:block;color:#bd984e;font-size:11px;letter-spacing:3px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:#102b46;font-size:13px;font-weight:500}
+nav a:hover{color:#bd984e}
+nav .ingresar{background:#102b46;color:white;padding:11px 18px;border-radius:5px}
+.hero{height:300px;background:linear-gradient(#102b4660,#102b4660),url('/img/DJI_0449.JPG') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white}
+.hero h1{font-family:'Playfair Display',serif;font-size:45px}
+.hero p{margin-top:12px;font-size:14px}
+.contenedor{max-width:1180px;margin:auto;padding:65px 25px}
+.encabezado{text-align:center;margin-bottom:40px}
+.encabezado small{color:#bd984e;letter-spacing:3px;font-weight:600}
+.encabezado h2{font-family:'Playfair Display',serif;color:#102b46;font-size:36px;margin:10px 0}
+.encabezado p{color:#687582;font-size:14px}
+.equipo{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tarjeta{background:#faf7f0;border:1px solid #e8dcc4;border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #102b4610;transition:.3s}
+.tarjeta:hover{transform:translateY(-7px);box-shadow:0 15px 30px #102b4620}
+.foto{height:265px;background:#e8e2d5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.iniciales{font-family:'Playfair Display',serif;font-size:65px;color:#bd984e}
+.info{padding:23px 20px;text-align:center}
+.info h3{font-family:'Playfair Display',serif;font-size:20px;color:#102b46;margin-bottom:8px}
+.cargo{color:#bd984e;font-size:12px;font-weight:600;margin-bottom:13px}
+.info p{font-size:12px;line-height:1.8;color:#687582;min-height:65px}
+.linea{height:3px;width:55px;background:#bd984e;margin:17px auto}
+.contacto-agente{display:inline-block;text-decoration:none;color:white;background:#102b46;padding:10px 16px;border-radius:5px;font-size:12px;margin-top:8px}
+.contacto-agente:hover{background:#bd984e}
+.frase{text-align:center;background:#faf7f0;padding:35px 20px;border-radius:15px;margin-top:55px;border:1px solid #e8dcc4}
+.frase h3{font-family:'Playfair Display',serif;color:#102b46;font-size:25px}
+.frase p{font-size:13px;color:#687582;margin-top:10px}
+.wiphala{height:7px;background:linear-gradient(to right,#e53935 20%,#fbc02d 20% 40%,#43a047 40% 60%,#1976d2 60% 80%,#8e24aa 80%)}
+footer{background:#102b46;color:white;padding:35px 6%;text-align:center}
+footer h3{font-family:'Playfair Display',serif;color:#d5b36e;font-size:23px}
+footer p{font-size:12px;margin-top:9px;color:#d6dce2}
+.redes{margin-top:18px}
+.redes a{color:white;font-size:19px;margin:0 10px}
+@media(max-width:950px){.equipo{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ header{flex-direction:column}
+ nav{justify-content:center;flex-wrap:wrap;gap:13px}
+ .hero{height:230px}.hero h1{font-size:32px}
+ .equipo{grid-template-columns:1fr}
+ .foto{height:300px}
+ .encabezado h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">
+  <img src="/img/Emblema1.png" alt="Kurikancha">
+  <div><h2>KURIKANCHA</h2><span>BIENES & RAÍCES</span></div>
+ </div>
+ <nav>
+  <a href="index.html">Inicio</a>
+  <a href="propiedades.html">Propiedades</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="agentes.html">Agentes</a>
+  <a href="contacto.html">Contacto</a>
+  <a class="ingresar" href="login.html">Ingresar</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <h1>Nuestro equipo</h1>
+  <p>Profesionalismo, confianza y compromiso a su servicio</p>
+ </div>
+</section>
+
+<main class="contenedor">
+ <div class="encabezado">
+  <small>CONOZCA A NUESTRO EQUIPO</small>
+  <h2>Personas que hacen la diferencia</h2>
+  <p>Un equipo multidisciplinario para acompañarle en cada decisión inmobiliaria.</p>
+ </div>
+
+ <section class="equipo">
+
+  <article class="tarjeta">
+   <div class="foto">
+    <img src="/img/isidoro.JPG" alt="Fotografía de Isidoro Pichasaca" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="iniciales" style="display:none">IP</span>
+   </div>
+   <div class="info">
+    <h3>Abg. Isidoro Pichasaca Guaman</h3>
+    <div class="cargo">GERENTE · CORREDOR INMOBILIARIO</div>
+    <p>Responsable de la dirección y administración de la empresa, con formación jurídica y enfoque en la gestión inmobiliaria.</p>
+    <div class="linea"></div>
+    <a class="contacto-agente" href="tel:+593984173511"><i class="fas fa-phone"></i> Contactar</a>
+   </div>
+  </article>
+
+  <article class="tarjeta">
+   <div class="foto">
+    <img src="/img/xavier.png" alt="Fotografía de Xavier Pichasaca" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="iniciales" style="display:none">XP</span>
+   </div>
+   <div class="info">
+    <h3>Ing. Xavier Pichasaca</h3>
+    <div class="cargo">SISTEMAS Y TECNOLOGÍA</div>
+    <p>Responsable del área tecnológica, sistemas informáticos y apoyo en marketing digital y comunicación.</p>
+    <div class="linea"></div>
+    <a class="contacto-agente" href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a>
+   </div>
+  </article>
+
+  <article class="tarjeta">
+   <div class="foto">
+    <img src="/img/kinara.JPG" alt="Fotografía de Kinara Pichasaca" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="iniciales" style="display:none">KP</span>
+   </div>
+   <div class="info">
+    <h3>Kinara Pichasaca Chimborazo</h3>
+    <div class="cargo">PROMOCIÓN Y VENTAS</div>
+    <p>Apoya la promoción de propiedades y la atención a personas interesadas en nuestros servicios inmobiliarios.</p>
+    <div class="linea"></div>
+    <a class="contacto-agente" href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a>
+   </div>
+  </article>
+
+  <article class="tarjeta">
+   <div class="foto">
+    <img src="/img/walter.png" alt="Fotografía de Walter Chimborazo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="iniciales" style="display:none">WC</span>
+   </div>
+   <div class="info">
+    <h3>Ing. Walter Chimborazo</h3>
+    <div class="cargo">INGENIERÍA CIVIL</div>
+    <p>Apoya en actividades técnicas relacionadas con planos, mediciones y aspectos de ingeniería civil.</p>
+    <div class="linea"></div>
+    <a class="contacto-agente" href="contacto.html"><i class="fas fa-envelope"></i> Contacto</a>
+   </div>
+  </article>
+
+ </section>
+
+ <div class="frase">
+  <h3>Su confianza es nuestro compromiso</h3>
+  <p>Trabajamos con responsabilidad y dedicación para acompañarle en sus proyectos inmobiliarios.</p>
+ </div>
+</main>
+
+<div class="wiphala"></div>
+<footer>
+ <h3>KURIKANCHA BIENES & RAÍCES</h3>
+ <p>Av. 24 de Mayo · Ingapirca · Cañar · Ecuador</p>
+ <div class="redes">
+  <a href="https://www.facebook.com/profile.php?id=61577728464315" target="_blank"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.tiktok.com/@kurikancha.bienes" target="_blank"><i class="fab fa-tiktok"></i></a>
+  <a href="https://wa.me/593984173511" target="_blank"><i class="fab fa-whatsapp"></i></a>
+ </div>
+ <p>© 2026 Kurikancha Bienes & Raíces. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
